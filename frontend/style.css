@@ -1,0 +1,237 @@
+* {
+    box-sizing: border-box;
+}
+
+body{
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+    font-family: 'Poppins', 'Segoe UI', Arial, sans-serif;
+    overflow-x: hidden;
+    position: relative;
+
+    background: linear-gradient(-45deg, #0f172a, #1e3a8a, #3730a3, #1e1b4b);
+    background-size: 400% 400%;
+    animation: gradientFlow 12s ease infinite;
+}
+
+@keyframes gradientFlow{
+    0%{ background-position: 0% 50%; }
+    50%{ background-position: 100% 50%; }
+    100%{ background-position: 0% 50%; }
+}
+
+/* Floating house/building shapes in the background */
+.bg-shapes{
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    overflow: hidden;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.bg-shapes span{
+    position: absolute;
+    bottom: -100px;
+    display: block;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 6px;
+    animation: floatUp linear infinite;
+}
+
+.bg-shapes span:nth-child(1){ left: 8%;  width: 40px; height: 50px; animation-duration: 16s; animation-delay: 0s; }
+.bg-shapes span:nth-child(2){ left: 22%; width: 60px; height: 70px; animation-duration: 20s; animation-delay: 3s; }
+.bg-shapes span:nth-child(3){ left: 38%; width: 35px; height: 45px; animation-duration: 14s; animation-delay: 1s; }
+.bg-shapes span:nth-child(4){ left: 55%; width: 50px; height: 60px; animation-duration: 22s; animation-delay: 5s; }
+.bg-shapes span:nth-child(5){ left: 70%; width: 30px; height: 40px; animation-duration: 18s; animation-delay: 2s; }
+.bg-shapes span:nth-child(6){ left: 85%; width: 55px; height: 65px; animation-duration: 24s; animation-delay: 4s; }
+.bg-shapes span:nth-child(7){ left: 92%; width: 25px; height: 35px; animation-duration: 15s; animation-delay: 6s; }
+
+/* Triangle "roof" on top of each floating shape */
+.bg-shapes span::before{
+    content: "";
+    position: absolute;
+    top: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 22px solid transparent;
+    border-right: 22px solid transparent;
+    border-bottom: 22px solid rgba(255, 255, 255, 0.08);
+}
+
+@keyframes floatUp{
+    0%{
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+    10%{
+        opacity: 0.6;
+    }
+    90%{
+        opacity: 0.4;
+    }
+    100%{
+        transform: translateY(-120vh) rotate(8deg);
+        opacity: 0;
+    }
+}
+
+.container{
+    width: 700px;
+    max-width: 100%;
+    position: relative;
+    z-index: 1;
+}
+
+h1{
+    text-align: center;
+    color: #ffffff;
+    font-size: 30px;
+    font-weight: 700;
+    margin-bottom: 4px;
+    letter-spacing: 0.5px;
+}
+
+.subtitle{
+    text-align: center;
+    color: #c7d2fe;
+    font-size: 14px;
+    margin-bottom: 28px;
+}
+
+.card{
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    padding: 36px;
+    border-radius: 22px;
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.35);
+    animation: cardEnter 0.6s ease;
+}
+
+@keyframes cardEnter{
+    from{
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to{
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+label{
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: #e0e7ff;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin: 16px 0 6px;
+}
+
+.row{
+    display: flex;
+    gap: 14px;
+}
+
+.row > div{
+    flex: 1;
+}
+
+input, select{
+    width: 100%;
+    padding: 13px 16px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    font-size: 14px;
+    transition: all 0.25s ease;
+}
+
+input::placeholder{
+    color: rgba(255, 255, 255, 0.5);
+}
+
+select option{
+    color: #1e293b;
+}
+
+input:focus, select:focus{
+    outline: none;
+    border-color: #818cf8;
+    background: rgba(255, 255, 255, 0.18);
+    box-shadow: 0 0 0 4px rgba(129, 140, 248, 0.25);
+}
+
+button{
+    width: 100%;
+    padding: 15px;
+    margin-top: 26px;
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    background-size: 200% 200%;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    box-shadow: 0 8px 20px rgba(99, 102, 241, 0.4);
+    animation: buttonGlow 4s ease infinite;
+}
+
+@keyframes buttonGlow{
+    0%{ background-position: 0% 50%; }
+    50%{ background-position: 100% 50%; }
+    100%{ background-position: 0% 50%; }
+}
+
+button:hover{
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px rgba(99, 102, 241, 0.55);
+}
+
+button:active{
+    transform: translateY(0);
+}
+
+#result{
+    text-align: center;
+    color: #4ade80;
+    font-size: 26px;
+    font-weight: 700;
+    margin-top: 22px;
+    padding: 16px;
+    background: rgba(74, 222, 128, 0.1);
+    border: 1px solid rgba(74, 222, 128, 0.35);
+    border-radius: 14px;
+    animation: resultPop 0.4s ease;
+}
+
+@keyframes resultPop{
+    from{
+        opacity: 0;
+        transform: scale(0.9);
+    }
+    to{
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@media (max-width: 600px){
+    .row{
+        flex-direction: column;
+        gap: 0;
+    }
+}

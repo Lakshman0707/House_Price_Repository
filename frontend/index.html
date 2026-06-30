@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Bangalore House Price Prediction</title>
+
+    <link rel="stylesheet" href="/frontend/style.css">
+
+</head>
+
+<body>
+
+<div class="bg-shapes">
+    <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+</div>
+
+<div class="container">
+
+    <h1>🏠 Bangalore House Price Prediction</h1>
+
+    <p class="subtitle">Estimate property value across Bengaluru localities</p>
+
+    <div class="card">
+
+        <form id="form">
+
+            <label>Total Square Feet</label>
+
+            <input
+                type="number"
+                id="sqft"
+                placeholder="Enter sqft"
+                required>
+
+            <label>Bathrooms</label>
+
+            <input
+                type="number"
+                id="bath"
+                placeholder="Enter bath"
+                required>
+
+            <label>Price Per Sqft</label>
+
+            <input
+                type="number"
+                id="price"
+                placeholder="Enter price per sqft"
+                required>
+
+            <label>Location</label>
+
+            <select id="location">
+                <option>Loading...</option>
+            </select>
+
+            <button type="submit">
+                Predict Price
+            </button>
+
+        </form>
+
+        <h2 id="result"></h2>
+
+    </div>
+
+</div>
+
+<script>
+
+const API = "http://127.0.0.1:8000";
+
+// Load Locations
+
+fetch(API + "/locations")
+.then(response => response.json())
+.then(data => {
+
+    let select = document.getElementById("location");
+
+    select.innerHTML = "";
+
+    data.locations.forEach(loc => {
+
+        let option = document.createElement("option");
+
+        option.value = loc;
+        option.text = loc;
+
+        select.appendChild(option);
+
+    });
+
+});
+
+// Predict
+
+document.getElementById("form").addEventListener("submit", function(e){
+
+    e.preventDefault();
+
+    let input = {
+
+        total_sqft: Number(document.getElementById("sqft").value),
+
+        bath: Number(document.getElementById("bath").value),
+
+        price_per_sqft: Number(document.getElementById("price").value),
+
+        location: document.getElementById("location").value
+
+    };
+
+    fetch(API + "/predict", {
+
+        method: "POST",
+
+        headers: {
+            "Content-Type": "application/json"
+        },
+
+        body: JSON.stringify(input)
+
+    })
+
+    .then(response => response.json())
+
+    .then(data => {
+
+        if(data.predicted_price_lakhs){
+
+            document.getElementById("result").innerHTML =
+            "₹ " + data.predicted_price_lakhs + " Lakhs";
+
+        }
+
+        else{
+
+            document.getElementById("result").innerHTML = data.error;
+
+        }
+
+    });
+
+});
+
+</script>
+
+</body>
+</html>
